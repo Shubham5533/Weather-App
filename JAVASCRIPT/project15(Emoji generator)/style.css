@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-from: #1a0533;
+  --bg-to: #0d1b4b;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --accent-1: #ff6fd8;
+  --accent-2: #a855f7;
+  --accent-3: #38bdf8;
+  --glow: rgba(168, 85, 247, 0.5);
+  --text-primary: #f0e9ff;
+  --text-secondary: rgba(240, 233, 255, 0.55);
+  --radius: 24px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Nunito", sans-serif;
+  background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-to) 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Ambient orbs ───────────────────────────── */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: min(500px, 80vw);
+  height: min(500px, 80vw);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 70%);
+  top: -15%;
+  left: -10%;
+  animation: drift 8s ease-in-out infinite alternate;
+}
+body::after {
+  width: min(400px, 70vw);
+  height: min(400px, 70vw);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 70%);
+  bottom: -10%;
+  right: -10%;
+  animation: drift 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.08); }
+}
+
+/* ── Main container ─────────────────────────── */
+.main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: clamp(32px, 6vw, 56px) clamp(24px, 6vw, 56px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  width: min(520px, calc(100vw - 32px));
+  text-align: center;
+}
+
+/* ── Heading ─────────────────────────────────── */
+h1 {
+  font-family: "Righteous", sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Emoji display ───────────────────────────── */
+#emoji {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  width: clamp(140px, 35vw, 200px);
+  height: clamp(140px, 35vw, 200px);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(56, 189, 248, 0.15));
+  border: 1.5px solid rgba(168, 85, 247, 0.4);
+  border-radius: 28px;
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#emoji::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  opacity: 0;
+  z-index: -1;
+  transition: opacity var(--transition);
+  filter: blur(12px);
+}
+
+#emoji:hover {
+  transform: scale(1.06) translateY(-4px);
+  border-color: var(--accent-2);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px var(--glow);
+}
+
+#emoji:hover::after {
+  opacity: 0.6;
+}
+
+#emoji:active {
+  transform: scale(0.95) translateY(0);
+  transition-duration: 0.1s;
+}
+
+#emoji.spin {
+  animation: popSpin 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes popSpin {
+  0%   { transform: scale(0.6) rotate(-15deg); opacity: 0.4; }
+  60%  { transform: scale(1.12) rotate(6deg);  opacity: 1;   }
+  100% { transform: scale(1)    rotate(0deg);  opacity: 1;   }
+}
+
+/* ── Description ─────────────────────────────── */
+#des {
+  font-size: clamp(0.95rem, 3vw, 1.25rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  min-height: 1.8em;
+  padding: 0 8px;
+  transition: opacity 0.2s ease;
+}
+
+#des:empty::after {
+  content: "Click the emoji to discover!";
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 400px) {
+  .main { gap: 22px; border-radius: 20px; }
+  #emoji { border-radius: 20px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 32px;
+    gap: 20px;
+  }
+  h1 { width: 100%; }
+  #emoji { width: 100px; height: 100px; font-size: 3rem; }
+}

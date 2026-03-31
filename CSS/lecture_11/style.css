@@ -1,0 +1,19 @@
+.box{
+    border: 1px solid black;
+    /* display: inline-block; */
+    background-color: yellow;
+    /* width:50px; */
+}
+
+#box3{
+    /* position: absolute; */
+    position:sticky;
+    top: 0px;
+    left:0px; */
+}
+
+.wrapper{
+    border: 1px solid red;
+    height:100px;
+    /* position:relative; */
+}

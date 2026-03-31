@@ -1,0 +1,36 @@
+h1{
+    color:red;
+    text-align: center;
+}
+
+.wrapper{
+    border:1px solid black;
+    width:700px;
+    height:500px;
+    background-image: url(https://imgs.search.brave.com/gyQZ6qJgxkMfG-6okVmVX28YaHr7wYOXHTzAePQnl6E/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vcGljanVt/Ym8uY29tL3dwLWNv/bnRlbnQvdXBsb2Fk/cy9jYWxpZm9ybmlh/LXN1bnNldC1wYWxt/cy1mcmVlLXBob3Rv/LmpwZz93PTYwMCZx/dWFsaXR5PTgw);
+    background-size:cover;   
+    background-repeat:no-repeat;
+
+}
+
+p{
+    /* normal tarika */
+    /* color:white; */
+
+    /* hex code */
+    /* color: #8af334; */
+
+    /* rgb */
+    /* color: rgb(1, 6, 27); */
+
+    /* hsl(hue saturation lightning */
+    color: hsla(0, 0%, 0%, 0.986);
+}
+
+body{
+    /* background: linear-gradient(red,black); */
+    background: radial-gradient(red,green,yellow);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}

@@ -1,0 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1{
+    position: relative;
+    width: 500px;
+    height: 200px;
+    background-color: lightgreen;
+
+    /* animation: name duration timimg-function delay iteration-count direction fill-mode */
+    /* animation-name: shubham;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-delay: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-fill-mode: backwards; */
+
+    animation: shubham 1s linear 1s infinite alternate backwards;
+}
+
+@keyframes shubham{
+    /* from{
+        width: 500px;
+        height: 200px;
+    }
+    to{
+        transform: translateX(200px);
+        width: 1000px;
+        height: 400px;
+        background-color: cornflowerblue;
+    } */
+
+    /* 0%{
+        width: 500px;
+        height: 200px;
+    }
+    100%{
+        transform: translateX(200px);
+        width: 1000px;
+        height: 400px;
+        background-color: cornflowerblue;
+    } */
+
+    0%{
+        top: 0;
+        left: 0;
+        background-color: violet;
+    }
+    15%{
+        background-color: indigo;
+    }
+    30%{
+        background-color: blue;
+    }
+    45%{
+        background-color:green;
+    }
+    60%{
+        background-color: yellow;
+    }
+    75%{
+        background-color: orange;
+    }
+    100%{
+        top: 0;
+        left: 100%;
+        background-color: red;
+    }
+}
+
+/* h1:hover{
+    width: 800px;
+    height: 500px;
+    background-color: violet;
+    transition: 1s;
+} */

@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --card: #1e1e1e;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8f542;
+    --accent-dark: #9ecc1e;
+    --text-primary: #f5f5f5;
+    --text-muted: #888;
+    --radius: 16px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(200,245,66,0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(200,245,66,0.04), transparent);
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* ── Header / Hero ────────────────────────────── */
+.main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 80px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    background: linear-gradient(135deg, #f5f5f5 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    text-align: center;
+    animation: fadeDown 0.7s ease both;
+}
+
+.tagline {
+    font-size: 1rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeDown 0.7s 0.1s ease both;
+}
+
+/* ── Search Form ──────────────────────────────── */
+form {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 6px 6px 24px;
+    width: min(600px, 90vw);
+    box-shadow: 0 0 0 0 transparent;
+    transition: box-shadow 0.3s, border-color 0.3s;
+    animation: fadeDown 0.7s 0.2s ease both;
+}
+
+form:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,245,66,0.15);
+}
+
+#keyword {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--text-primary);
+    min-width: 0;
+}
+
+#keyword::placeholder { color: var(--text-muted); }
+
+#btn {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: #0d0d0d;
+    border: none;
+    border-radius: 40px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+}
+
+#btn:hover { background: var(--accent-dark); transform: scale(1.03); }
+#btn:active { transform: scale(0.97); }
+
+/* ── Image Grid ───────────────────────────────── */
+.allImg {
+    margin-top: 50px;
+    width: min(1200px, 95vw);
+    columns: 3 300px;
+    column-gap: 20px;
+}
+
+/* ── Single Card ──────────────────────────────── */
+.singleImg {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    animation: cardIn 0.5s ease both;
+}
+
+.singleImg:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow), 0 0 0 1px var(--accent);
+    border-color: var(--accent);
+}
+
+/* User Row */
+.firstDiv {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.userImg {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+}
+
+.userName {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Image + Caption */
+.secondDiv { position: relative; }
+
+.mainImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.mainImg:hover { opacity: 0.88; }
+
+.imgDes {
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-transform: capitalize;
+    border-top: 1px solid var(--border);
+}
+
+/* Not Found */
+.allImg h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text-muted);
+    text-align: center;
+    width: 100%;
+    padding: 60px 20px;
+    columns: unset;
+}
+
+/* ── Load More ────────────────────────────────── */
+.hidden { display: none !important; }
+
+.visible {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-top: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+    letter-spacing: 0.04em;
+}
+
+.visible:hover {
+    background: var(--accent);
+    color: #0d0d0d;
+    transform: translateY(-2px);
+}
+
+.visible:active { transform: scale(0.97); }
+
+/* ── Animations ───────────────────────────────── */
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 900px) {
+    .allImg { columns: 2 240px; }
+}
+
+@media (max-width: 560px) {
+    .main { padding: 40px 16px 60px; }
+    .allImg { columns: 1; width: 100%; }
+    form { padding: 5px 5px 5px 18px; }
+    #btn { padding: 10px 20px; font-size: 0.88rem; }
+}

@@ -1,0 +1,36 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    border: 1px solid red;
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-wrap: wrap;
+    /* flex-direction: row-reverse; */
+    /* main axis */
+    justify-content: space-between;
+    /* cross axis */
+    align-items: center;
+
+    align-content: space-evenly;
+    gap: 20px;
+
+    /* ovreflow:hidden; */
+}
+
+.Box{
+    background: violet;
+    border: 1px solid black;
+    width: 100px;
+    height: 100px;
+}
+
+/* 
+.box2{
+    align-self:end;
+} */
+

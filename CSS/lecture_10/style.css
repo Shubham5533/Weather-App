@@ -1,0 +1,36 @@
+ *{
+    margin:0px;
+    padding:0;
+    box-sizing: border-box;
+ }
+ 
+ h1{
+    border: 1px solid black;
+    border-width: 10px;
+
+    /* padding: 10px;
+    margin: 100px; */
+    /* padding-left: 100px; */
+
+    /* padding:top right bottom left */
+    /* padding:30px 20px 10px 5px; */
+
+    /* padding: top-bottom left-right */
+    /* padding:20px 50px; */
+
+    /* paddding:top left-right botttom */
+    /* padding:20px 6px 10px; */
+
+    width:200px;
+    margin:auto;
+
+    
+}
+
+span{
+    margin:40px;
+    display: inline-block;
+    border:1px solid black;
+    width:100px;
+    height:100px;
+}
